@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Health Intelligence Dashboard for monitoring health indicators and district reporting completeness.">
+    <title>Health Intelligence | NHIC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">H</div>
+                <div>
+                    <h2>NHIC</h2>
+                    <p>INTELLIGENCE Dashboard</p>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>API Connection</strong>
+                        <small id="connectionStatus">Connecting...</small>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    National Health Intelligence Center
+                    <br>
+                    Health Data Monitoring
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">NATIONAL HEALTH INTELLIGENCE CENTER</p>
+                    <h1>Health Overview</h1>
+                    <p class="subtitle">
+                        Monitor health indicators and district reporting performance.
+                    </p>
+                </div>
+
+            </header>
+
+            <section class="toolbar">
+                <div>
+                    <label for="periodSelect">Reporting period</label>
+                    <select id="periodSelect">
+                        <option value="">Loading periods...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="indicatorSelect">Health indicator</label>
+                    <select id="indicatorSelect">
+                        <option value="">Loading indicators...</option>
+                    </select>
+                </div>
+
+                <button id="refreshButton" class="refresh-button">
+                    ↻ Refresh data
+                </button>
+            </section>
+
+            <div id="errorMessage" class="error-message" hidden></div>
+
+            <section class="metrics-grid">
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">Registered indicators</span>
+                        <span class="metric-icon purple">▤</span>
+                    </div>
+                    <h2 id="indicatorCount">—</h2>
+                    <p>Available health indicators</p>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">Districts monitored</span>
+                        <span class="metric-icon blue">⌖</span>
+                    </div>
+                    <h2 id="districtCount">—</h2>
+                    <p>Districts in the database</p>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">Average completeness</span>
+                        <span class="metric-icon green">◉</span>
+                    </div>
+                    <h2 id="averageCompleteness">—</h2>
+                    <p>Selected reporting period</p>
+                </article>
+
+            </section>
+
+            <section class="content-grid">
+
+                <article class="panel indicator-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Indicator performance</h3>
+                            <p>District-level results for the selected indicator</p>
+                        </div>
+                        <span class="panel-tag">DISTRICT LEVEL</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>District</th>
+                                    <th>Indicator value</th>
+                                    <th>Reporting period</th>
+                                </tr>
+                            </thead>
+                            <tbody id="healthDataTable">
+                                <tr>
+                                    <td colspan="3" class="empty-state">
+                                        Loading health data...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel completeness-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Reporting completeness</h3>
+                            <p>District reporting performance</p>
+                        </div>
+                    </div>
+
+                    <div class="threshold-legend">
+                        <span><i class="legend-green"></i> At least 80%</span>
+                        <span><i class="legend-orange"></i> Below 80%</span>
+                    </div>
+
+                    <div id="completenessList" class="completeness-list">
+                        <p class="empty-state">Loading completeness...</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <footer class="page-footer">
+                <span>Health Intelligence Dashboard</span>
+                <span>NHIC Technical Assessment · Data monitoring prototype</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
